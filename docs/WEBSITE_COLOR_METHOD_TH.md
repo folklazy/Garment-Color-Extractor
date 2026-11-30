@@ -12,7 +12,7 @@
 
 M4 ของเว็บไม่ได้ถูกเพิ่มเป็นค่าเริ่มต้นของ standalone API และไม่มี endpoint M4 ใหม่ในไลบรารีนี้ การเรียก `/api/v1/extract-color` ของบริการสีแยกจึงไม่เท่ากับเรียก pipeline ของเว็บ ส่วนเว็บใช้ Worker เรียก color host ภายในเครื่อง; การอัปโหลด วิเคราะห์ บันทึกและค้นหาเป็นหน้าที่ของ repo เว็บ
 
-ดู [source เว็บที่ตรวจ](https://github.com/folklazy/Body-Extraction-Human-WebApp/tree/7871d67537a15add9eb2634938dddc086867e8b1) และ [สัญญาสีของเว็บ](https://github.com/folklazy/Body-Extraction-Human-WebApp/blob/7871d67537a15add9eb2634938dddc086867e8b1/docs/IMPLEMENTATION.md#garment-and-color-contract) การอ่าน repo เว็บอาจต้องมีสิทธิ์ ส่วนเอกสารและตัวเลขในหน้านี้อ่านได้โดยไม่ต้องมีไฟล์ภาพส่วนตัว
+ดู [source เว็บที่ตรวจ](https://github.com/folklazy/Body-Extraction-Human-WebApp/tree/7871d67537a15add9eb2634938dddc086867e8b1) และ [สัญญาสีปัจจุบันของเว็บ](https://github.com/folklazy/Body-Extraction-Human-WebApp/blob/main/docs/IMPLEMENTATION.md#garment-and-color-contract) ลิงก์ source ตรึง revision ที่ตรวจ ส่วนลิงก์คู่มืออ่านเอกสารปัจจุบันบน main การอ่าน repo เว็บอาจต้องมีสิทธิ์ เอกสารและตัวเลขในหน้านี้อ่านได้โดยไม่ต้องมีไฟล์ภาพส่วนตัว
 
 ## Pipeline และพิกเซลที่ใช้
 

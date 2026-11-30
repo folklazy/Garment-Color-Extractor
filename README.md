@@ -10,6 +10,11 @@ Classify the **observed color of a garment region**. This repository contains th
 
 These are separate choices. The website switch does not replace the study winner, change the library default or rewrite old predictions. M4 leads macro-F1 at **58.075%**, with **67.590% strict accuracy (415/614)** on the existing oracle-mask subset; these are not measured website/CCTV accuracy or speed results.
 
+The current study and integration documentation is maintained on
+[`feat/color-method-comparison`](https://github.com/folklazy/Garment-Color-Extractor/tree/feat/color-method-comparison).
+The repository's default `main` still contains the earlier package snapshot; a
+branch push does not merge it. Use the linked branch for the accepted study and M4 guide.
+
 **Selected research method: T4 MLP · 62→64→32→12 · 6,508 parameters.** It achieved the highest primary strict accuracy in the completed seven-method comparison: **68.73% (422/614 garment regions)**. This result uses an oracle-mask CCIHP subset: 100 selected validation images, with 97 contributing images. CCTV deployment accuracy has not been established.
 
 [Method paper / รายละเอียดภาษาไทย](reports/SELECTED_COLOR_METHOD_TH.md) · [Quick start](#quick-start) · [Model identity](registry/SELECTED_METHOD.json) · [Research and evaluation](#research-and-evaluation)
