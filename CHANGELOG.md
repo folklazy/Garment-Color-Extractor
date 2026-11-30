@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-01 — Prepare reviewed publication on main
+
+- Declare Pillow and TestClient HTTP clients in the development extra so fresh CI
+  can collect pilot helper tests and execute API contract tests.
+- Publish through the existing comparison PR targeting main, retaining branch and
+  benchmark history. Runtime algorithms, trained artifacts and study scores remain unchanged.
+- Local CPU software acceptance: 30 tests passed with GPU hidden; no dataset inference.
+
 ## 2026-12-01 — Document downstream M4 website integration
 
 - Identify the website's M4 CPU method separately from the MLP research selection

@@ -1,5 +1,20 @@
 # Work log
 
+## 2026-12-01 — Finish non-report publication and repair CI dependencies
+
+The user requested the remaining non-report work, including publication on main.
+Reviewed the complete existing comparison branch against the old main: 87 changed
+paths, 26 JSON files parsed and no model weights/private CCTV assets in the publish
+set. Existing accepted runtime/scientific changes are preserved, not recomputed.
+
+Local CPU suite passes all 30 tests in 3.104s with CUDA_VISIBLE_DEVICES empty.
+GitHub CI exposed two undeclared test dependencies: Pillow for pilot helpers and
+httpx2 for current Starlette TestClient. Added these and the supported legacy httpx
+range to the development extra; no packages installed into the shared environments.
+The original CI failures remain in GitHub history. Publication uses the existing
+PR with main as its base, after corrected checks pass. No internship Word/PDF,
+report-source Markdown/figures, new dataset inference, training or service restart.
+
 ## 2026-12-01 — Current M4 website documentation and state index
 
 Reviewed website implementation at7871d67, existing M4 deployment evidence and

@@ -10,10 +10,10 @@ Classify the **observed color of a garment region**. This repository contains th
 
 These are separate choices. The website switch does not replace the study winner, change the library default or rewrite old predictions. M4 leads macro-F1 at **58.075%**, with **67.590% strict accuracy (415/614)** on the existing oracle-mask subset; these are not measured website/CCTV accuracy or speed results.
 
-The current study and integration documentation is maintained on
-[`feat/color-method-comparison`](https://github.com/folklazy/Garment-Color-Extractor/tree/feat/color-method-comparison).
-The repository's default `main` still contains the earlier package snapshot; a
-branch push does not merge it. Use the linked branch for the accepted study and M4 guide.
+The publication branch is **`main`**. The accepted study and M4 integration are
+reviewed in [pull request #3](https://github.com/folklazy/Garment-Color-Extractor/pull/3);
+the original comparison branch is retained for provenance. Follow the PR's merge
+status when inspecting a pre-merge checkout.
 
 **Selected research method: T4 MLP · 62→64→32→12 · 6,508 parameters.** It achieved the highest primary strict accuracy in the completed seven-method comparison: **68.73% (422/614 garment regions)**. This result uses an oracle-mask CCIHP subset: 100 selected validation images, with 97 contributing images. CCTV deployment accuracy has not been established.
 
@@ -170,10 +170,16 @@ Software contract tests live in [`tests/`](tests/). They cover input geometry, R
 In a compatible environment with the optional API/test tooling installed:
 
 ```bash
+python -m pip install -e '.[api,dev]'
 python -m unittest discover -s tests -v
 ```
 
 The pilot test helpers use Pillow; the current Starlette TestClient uses `httpx2`. These test dependencies are separate from the learned-model usage above. Exact environment and prior verification evidence:
+
+The `dev` extra declares Pillow, `httpx2` and legacy `httpx` so fresh CI environments
+can collect the pilot helpers and run API contracts with supported Starlette versions.
+The optional PyTorch artifact test still requires the `learned` extra. This command
+runs synthetic software checks and does not launch the historical dataset experiments.
 
 - [Pilot verification](reports/t4-pilot-20261101/VERIFICATION.json)
 - [Method-comparison verification](reports/color-methods-20261101/VERIFICATION.json)
