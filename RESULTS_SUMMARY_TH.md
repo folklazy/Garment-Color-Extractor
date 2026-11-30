@@ -1,3 +1,5 @@
+> **การนำไปใช้ในเว็บ:** งานสีใหม่ของ Body Extraction Human ใช้ **M4 Category LAB Prototypes บน CPU** แล้ว ส่วน MLP ยังเป็นผู้ได้ Strict Accuracy สูงสุดของการทดลองเดิม อ่าน [วิธีปัจจุบันและขอบเขตคำอ้าง](docs/WEBSITE_COLOR_METHOD_TH.md) ก่อนนำผลไปสรุปว่าเป็นวิธีของเว็บ
+
 > **คำตัดสินหลังการเปรียบเทียบ:** ผู้ใช้มอบหมายให้เลือกหนึ่งวิธีหลักแล้ว เลือก **T4_MLP_62_64_32_12_v1** ตาม primary strict accuracy68.73%. อ่าน [method profile แบบบทความวิจัย](reports/SELECTED_COLOR_METHOD_TH.md) และ [selection decision](registry/SELECTED_METHOD.json). ข้อเสนอ shortlist ในเนื้อหาการเปรียบเทียบด้านล่างเป็นบันทึกก่อนคำตัดสินนี้; ผลและข้อได้เปรียบ macro F1 ของ M4 คงเดิม.
 
 # สรุปผลสีเสื้อผ้า 7 วิธี

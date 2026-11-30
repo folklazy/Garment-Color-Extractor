@@ -1,8 +1,16 @@
 # Garment Color Extractor
 
-Classify the **observed color of a garment region** using a compact neural network and CIELAB–HSV color descriptors. Supply an RGB image, a garment mask and its native garment category; the selected model predicts one of 12 color labels.
+Classify the **observed color of a garment region**. This repository contains the completed seven-method study, the selected research MLP and the standalone color library. The downstream Body Extraction Human website uses **M4 Category LAB Prototypes on CPU** for new clothing jobs.
 
-**Selected method: T4 MLP · 62→64→32→12 · 6,508 parameters.** It achieved the highest primary strict accuracy in the completed seven-method comparison: **68.73% (422/614 garment regions)**. This result uses an oracle-mask CCIHP subset: 100 selected validation images, with 97 contributing images. CCTV deployment accuracy has not been established.
+| Context | Method | Source of truth |
+|---|---|---|
+| Current website integration | **M4 Category LAB Prototypes** (`m4_lab`) | [M4 input/output and integration guide](docs/WEBSITE_COLOR_METHOD_TH.md) |
+| Completed study selection by primary strict accuracy | T4 MLP, 62→64→32→12 | [Original selection](registry/SELECTED_METHOD.json) |
+| Standalone library / `api/server.py` default | `prototype_rules_v2` | [Library/API boundary](docs/WEBSITE_COLOR_METHOD_TH.md#ขอบเขตของ-repo-และ-api) |
+
+These are separate choices. The website switch does not replace the study winner, change the library default or rewrite old predictions. M4 leads macro-F1 at **58.075%**, with **67.590% strict accuracy (415/614)** on the existing oracle-mask subset; these are not measured website/CCTV accuracy or speed results.
+
+**Selected research method: T4 MLP · 62→64→32→12 · 6,508 parameters.** It achieved the highest primary strict accuracy in the completed seven-method comparison: **68.73% (422/614 garment regions)**. This result uses an oracle-mask CCIHP subset: 100 selected validation images, with 97 contributing images. CCTV deployment accuracy has not been established.
 
 [Method paper / รายละเอียดภาษาไทย](reports/SELECTED_COLOR_METHOD_TH.md) · [Quick start](#quick-start) · [Model identity](registry/SELECTED_METHOD.json) · [Research and evaluation](#research-and-evaluation)
 
@@ -10,7 +18,7 @@ Classify the **observed color of a garment region** using a compact neural netwo
 
 **Exactly three: M1 (HSV rules), M4 (category LAB prototypes), and T4 MLP.** M2, M3, M5 and `prototype_rules_v2` are excluded from future method-comparison rounds, not reserve candidates. The [active registry](registry/ACTIVE_CANDIDATES.json) is authoritative; [Thai keep/exclude rationale](reports/SELECTED_COLOR_METHOD_TH.md#ชุด-candidate-ปัจจุบัน-เหลือ-3-วิธีสำหรับงานต่อ) explains scope, trade-offs and category-input readiness. The completed seven-method results below remain historical evidence. Existing APIs/dependency helpers remain compatible. This scope decision launches no new experiment.
 
-## Selected method
+## Selected research method: MLP
 
 ```mermaid
 flowchart LR
@@ -38,7 +46,10 @@ The model classifies the supplied region. An upstream parser provides garment ma
 
 For equations, feature dimensions, training settings, learning curves, per-color results and limitations, read the **[selected-method paper](reports/SELECTED_COLOR_METHOD_TH.md)**.
 
-## Quick start
+## Quick start: research MLP
+
+The example below runs the research MLP explicitly; it is not the website's M4 route.
+For M4 resources and the existing app adapter, use the [integration guide](docs/WEBSITE_COLOR_METHOD_TH.md).
 
 ### Install
 
@@ -88,7 +99,7 @@ print(result['softmax'])
 
 Load the model once and reuse it across regions. The file-based [example](examples/learned_checkpoint.py) additionally validates image/mask inputs and accepts explicit checkpoint, hash and category arguments.
 
-## Input and output contract
+## Research MLP input and output contract
 
 | Input | Requirement |
 |---|---|
@@ -97,7 +108,7 @@ Load the model once and reuse it across regions. The file-based [example](exampl
 | Preprocessing | Existing shared erosion policy; do not recompute the trained scaler |
 | Native category | 5 UpperClothes, 7 Coat, 9 Pants or 12 Skirt |
 
-A generic Upper/Lower mask alone does not distinguish Coat from UpperClothes or Pants from Skirt. Define the upstream category binding before integrating another parser; do not silently substitute a category or split a dress with an undeclared heuristic.
+A generic Upper/Lower mask alone does not distinguish Coat from UpperClothes or Pants from Skirt for this MLP. Define its upstream category binding before integrating another parser; do not silently substitute a category or split a dress with an undeclared heuristic. The website's M4 instead accepts coarse UPPER/LOWER groups, as documented separately.
 
 | Field | Meaning |
 |---|---|
@@ -115,6 +126,7 @@ This describes appearance under the image's lighting. It does not recover illumi
 
 | Purpose | Start here |
 |---|---|
+| Understand the website's current M4 method | [M4 integration guide](docs/WEBSITE_COLOR_METHOD_TH.md) and `STUDY_STATE.json:website_integration` |
 | Understand and use the selected method | This README and [method paper](reports/SELECTED_COLOR_METHOD_TH.md) |
 | Inspect the selected implementation | [Model](src/garment_color/learned.py), [features](src/garment_color/features.py), [mask preprocessing](src/garment_color/preprocessor.py) |
 | Check selection and current state | [Selection record](registry/SELECTED_METHOD.json), [study state](STUDY_STATE.json) |

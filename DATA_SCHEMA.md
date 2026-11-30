@@ -1,5 +1,9 @@
 # Canonical color-study tables
 
+This schema describes the completed study, not the website's persisted person
+results. Current M4 website fields, palette names and classifier-score meanings
+are documented in [the integration guide](docs/WEBSITE_COLOR_METHOD_TH.md).
+
 Current run: `color-methods-20261101`; protocol `OBSERVED_GARMENT_COLOR_SEVEN_METHODS_V1`. UTF-8 CSV, comma separator, header row. Numeric accuracy/P/R/F1 values are **fractions0–1** in files and percentages0–100 in Markdown/figures. Empty CSV cell / JSON null means unavailable, never zero; nearby reason fields explain omissions. Counts are integers, sizes bytes, memory MiB/GiB binary units, times seconds unless otherwise specified.
 
 Each evaluated unit is one eligible CCIHP person×native garment category in an image. There are614 units/100Validationimages. They are not614 independent images or unique people. Image IDs preserve leading zeros. Source mask/eligibility and color class definitions: [protocol](EXPERIMENT_PROTOCOL.md). All seven configurations use the same exact ordered units. Comparisons refer to checkpoint/algorithm+configuration, not individual component causality.

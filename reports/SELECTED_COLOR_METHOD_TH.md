@@ -1,3 +1,5 @@
+> **ขอบเขตของบทความนี้:** อธิบาย MLP ที่เลือกตาม Strict Accuracy ของงานเปรียบเทียบเดิม ระบบเว็บ Body Extraction Human ใช้ **M4 Category LAB Prototypes บน CPU** สำหรับงานใหม่แล้ว อ่าน [M4 สำหรับเว็บ](../docs/WEBSITE_COLOR_METHOD_TH.md) การเลือกใช้งานไม่เปลี่ยนผลหรือคำตัดสินของงานเดิม
+
 # การจำแนกสีเสื้อผ้าจาก CIELAB–HSV descriptors ด้วยโครงข่าย MLP ขนาดเล็ก
 
 **Garment Color Classification Using CIELAB–HSV Descriptors and a Compact Multilayer Perceptron**

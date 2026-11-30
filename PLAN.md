@@ -1,3 +1,5 @@
+> **สถานะการนำไปใช้ — 1 ธันวาคม 2569:** เว็บใช้งาน M4 บน CPU แล้วตาม [integration guide](docs/WEBSITE_COLOR_METHOD_TH.md) รายชื่อ M1/M4/MLP ด้านล่างเป็นขอบเขตงานเปรียบเทียบในอนาคต ไม่ใช่คิวงานที่กำลังรัน และไม่อนุญาตให้เริ่ม training/inference ใหม่จากการแก้เอกสารนี้
+
 # Current future scope — three active color candidates
 
 Authoritative active roster: [registry/ACTIVE_CANDIDATES.json](registry/ACTIVE_CANDIDATES.json). Retain M1/M4/T4_MLP_62_64_32_12_v1 only; M2/M3/M5/prototype_rules_v2 are excluded from future rounds with no automatic reserve/ablation status. See [full Thai rationale](reports/SELECTED_COLOR_METHOD_TH.md#ชุด-candidate-ปัจจุบัน-เหลือ-3-วิธีสำหรับงานต่อ). The selected research configuration remains MLP; category-contract readiness is required before downstream integration. A future executable evaluation must declare this active membership in a fresh scoped protocol; the frozen seven-method runner below is for historical reproduction only. No new fit/inference/benchmark is launched by this decision.

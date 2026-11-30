@@ -1,5 +1,15 @@
 # Changes
 
+## 2026-12-01 — Document downstream M4 website integration
+
+- Identify the website's M4 CPU method separately from the MLP research selection
+  and standalone `prototype_rules_v2` default.
+- Add a single M4 integration guide and link existing summaries/profile/setup to it.
+- Extend `STUDY_STATE.json` with explicit website bindings; retain all study scores,
+  selection/active registries, source, frozen configuration and historical results.
+- Documentation/state-index changes only; no package version, API default, model
+  calls, training, dependency installation or service changes.
+
 ## 1.1.0 — prototype_rules_v2
 
 This is a behavior revision. Do not reuse old accuracy claims or old cache identities for new outputs.

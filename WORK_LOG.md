@@ -1,5 +1,21 @@
 # Work log
 
+## 2026-12-01 — Current M4 website documentation and state index
+
+Reviewed website implementation at7871d67, existing M4 deployment evidence and
+the accepted color-methods-20261101 metrics. Added an M4 integration guide and
+current-context notices to existing study pages. README now distinguishes the
+website M4, original MLP research selection and standalone library rules default.
+STUDY_STATE gains website_integration without changing selected_method, active
+candidates, canonical statistics, source, protocols, model artifacts or predictions.
+No research-generator rerun, inference, training, install or service restart.
+Validation uses existing numbers/bindings, local links, JSON, protected-file hashes
+and scoped Git diffs. The cross-repository review checked 300 resolving local
+Markdown targets and unchanged hashes for 227 protected non-document tracked files.
+Existing study-state fields, original registries and Postman request behavior are
+preserved. No added credential/private CCTV identifier was found in the scoped diff.
+Work remains on the existing comparison branch; no main merge.
+
 ## 2026-11-01T02:54:06.656155+07:00 — color source/evidence review and contract repair
 
 Basea7a80bc/maincleaninitial,remoteverifiedfolklazy/Garment-Color-Extractor(public). Inspectedalllibrary/API/CLI/examples/tests/benchmarkfilesandactuallegacycolorresearch/ingestion/evalreferences. Foundshippedrules≠trainedM5,unboundbenchmark/timingclaims,CCTV M4/M5aliases/automaticlabelprovenance. PreservedrawbenchmarkJSON/LICENSE/originalCCTVartifacts; addedhistoricalsnapshots/hashindex/sanitized287of290ruleagreementaudit(notaccuracy). Implementedprototype_rules_v2/binaryinputcontract/observedpalette/null/pixelmassscore/card/API/packagingcorrections; rewrittenREADME/protocol-evidencelimits. ExistingCPUenvironmentreused,baseline11andfinalcleansource22testsPASS,actualAPI/wheel/CLI/examples/visualsyntheticcardPASS. Noinference/training/GPUbenchmark/install/GTmutation. Nextcommitworkingbranch/push/draftPRwithoutmergingmain,thenverifyremote/reportlinks.

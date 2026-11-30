@@ -1,3 +1,5 @@
+> **สำหรับนำเสนอระบบปัจจุบัน:** เว็บเลือกใช้ **M4 บน CPU** โดยผลเดิมของ M4 คือ Strict Accuracy 67.590% และ Macro-F1 58.075% บน oracle garment regions ไม่ใช่ Accuracy ของเว็บบน CCTV ผู้ได้ Strict Accuracy สูงสุดในการทดลองเดิมยังเป็น MLP ดู [รายละเอียด M4](docs/WEBSITE_COLOR_METHOD_TH.md)
+
 > **คำตัดสินหลังการเปรียบเทียบ:** ผู้ใช้มอบหมายให้เลือกหนึ่งวิธีหลักแล้ว เลือก **T4_MLP_62_64_32_12_v1** ตาม primary strict accuracy68.73%. อ่าน [method profile แบบบทความวิจัย](reports/SELECTED_COLOR_METHOD_TH.md) และ [selection decision](registry/SELECTED_METHOD.json). ข้อเสนอ shortlist ในเนื้อหาการเปรียบเทียบด้านล่างเป็นบันทึกก่อนคำตัดสินนี้; ผลและข้อได้เปรียบ macro F1 ของ M4 คงเดิม.
 
 # สรุปสำหรับนำเสนอ — เปรียบเทียบวิธีสีเสื้อผ้า

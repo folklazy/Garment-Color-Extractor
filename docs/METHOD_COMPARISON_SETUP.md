@@ -1,5 +1,11 @@
 # Reproduce the selected color-method comparison
 
+This guide concerns the completed research comparison. The current website uses
+M4 through its own adapter; see [website setup/bindings](WEBSITE_COLOR_METHOD_TH.md).
+The standalone API keeps its existing rule engine. Do not run a research generator
+over current documentation merely to update the website method: those generators
+write study summaries and do not maintain the downstream-integration notices.
+
 Use the branch/commit associated with [current report](../REPORT.md). The public repository contains source, protocol, compact results and hashes; datasets and trained model/feature artifacts are not bundled. Do not treat the imported historical `benchmark/*.json` as current executable validation.
 
 ## Required external inputs

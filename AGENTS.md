@@ -2,6 +2,16 @@
 
 Start with README.md → reports/COLOR_REVIEW_TH.md → benchmark/EVIDENCE_INDEX.json → CHANGELOG.md. This is the source Git checkout for folklazy/Garment-Color-Extractor, separate from the Human Parsing publication checkout.
 
+## Current downstream website integration
+
+Body Extraction Human uses M4 Category LAB Prototypes (`m4_lab`) on CPU for new
+clothing jobs. Read docs/WEBSITE_COLOR_METHOD_TH.md and
+STUDY_STATE.json:website_integration. This does not change the standalone library/API
+default (`prototype_rules_v2`) or the historical MLP research selection. Preserve
+frozen metrics/configs/source/artifacts and old predictions. Website runtime lives
+in its own repository; do not duplicate it here or launch new model work for a
+documentation update. Current source hashes take precedence over a same-named method.
+
 - The default shipped algorithm is `prototype_rules_v2`. Current method-comparison M5 has a real fitted local artifact under ignored outputs; it is not bundled or the default API. Historical imported scores do not validate this executable. Never upgrade its evidence status from a same-named research script.
 - Preserve benchmark JSON and docs/history snapshots. Keep algorithm/cache identity changes explicit. `confidence` is a legacy uncalibrated pixel-support score; empty regions have no observed color.
 - Never modify original CCTV/CIHP images, labels or historic parsing predictions. Do not publish CCTV filenames, images, crops, base64 thumbnails, annotations or private per-person manifests. Only sanitized aggregate evidence/code/docs may be committed.
