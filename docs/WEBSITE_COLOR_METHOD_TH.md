@@ -110,7 +110,7 @@ python3 scripts/color_method.py --status
 
 หลักฐานเดิมของเว็บยืนยันพารามิเตอร์ตรงกับ M4 ต้นทาง และเทียบผล adapter 96 กรณีพร้อม saved observations ตามขอบเขตที่บันทึกไว้ รวมถึงไฟล์ภาพใหม่ที่ผ่าน API→Worker→YOLO→QANet→M4→DB/ไฟล์ บน server ที่มี Tesla T4 โดย M4 ใช้ CPU อ่าน [หลักฐานเดิม](https://github.com/folklazy/Body-Extraction-Human-WebApp/blob/7871d67537a15add9eb2634938dddc086867e8b1/docs/evidence/M4_SWITCH_20261130.json) การตรวจนี้ไม่ใช่ผล accuracy สีใหม่หรือการรับรองทุกภาพ
 
-ไม่มี clean speed ranking ระหว่าง M4/MLP บน CCTV การใช้ CPU ไม่ได้พิสูจน์ว่า latency หรือหน่วยความจำรวมต่ำกว่าโดยอัตโนมัติ งานสีบน CPU ซ้อนกับงาน GPU ได้ จึงต้องแยก cumulative color work จากเวลารอผลสีท้าย pipeline ไม่รวมช่วงเวลาที่ซ้อนกันเป็น end-to-end latency ซ้ำ
+มี [CPU color-method timing](../REPORT.md#color-timing-v2) เพิ่มเมื่อ1ธันวาคม2026บน463บริเวณจาก200ภาพแรกCCTV600 โดยwarmup/จำนวนรอบเท่ากัน แต่ยังไม่มีการวัดความเร็วwebsite pipelineแบบควบคุมระหว่าง M4/MLP บน CCTV การใช้ CPU ไม่ได้พิสูจน์ว่า latency หรือหน่วยความจำรวมต่ำกว่าโดยอัตโนมัติ งานสีบน CPU ซ้อนกับงาน GPU ได้ จึงต้องแยก cumulative color work จากเวลารอผลสีท้าย pipeline ไม่รวมช่วงเวลาที่ซ้อนกันเป็น end-to-end latency ซ้ำ
 
 ผลคือสีที่สังเกตภายใต้แสงและกล้องของภาพ ไม่ใช่สีวัสดุที่คงเดิมทุกสภาพแสง และไม่สามารถกู้สีจริงจากภาพ IR/grayscale ได้ ยังไม่มีสี GT ของ CCTV ที่ตรวจรับสำหรับประกาศความแม่นยำรวมของระบบ
 

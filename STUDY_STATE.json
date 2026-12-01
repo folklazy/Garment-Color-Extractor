@@ -108,6 +108,20 @@
     "status_source": "outputs/color-seven-timing-v2-20261201-01/STATUS.json",
     "scope": "7 original methods, same CPU2threads/warmup1pass/measured3passes; no new accuracy selection or website change",
     "result_when_complete": "outputs/color-seven-timing-v2-20261201-01/REPORT_TH.md",
-    "failure_policy": "Stop, preserve evidence, no automatic retry"
+    "failure_policy": "Stop, preserve evidence, no automatic retry",
+    "status": "COMPLETE_VERIFIED",
+    "completed_utc": "2026-12-01T07:02:48.533596+00:00",
+    "report": "REPORT.md#color-timing-v2",
+    "evidence": "reports/COLOR_METHOD_TIMING_V2.json",
+    "unique_regions_per_method": {
+      "ccihp_614": 614,
+      "cctv600_first200": 463
+    },
+    "measured_calls": 22617,
+    "warmup_calls": 7539,
+    "verification": "PASS",
+    "missing": 0,
+    "duplicates": 0,
+    "invalid": 0
   }
 }

@@ -1,3 +1,66 @@
+<a id="color-timing-v2"></a>
+
+## ผลจับเวลา CPU ทั้ง 7 วิธี — 1 ธันวาคม 2026
+
+**COMPLETE 7/7 × 2 populations · independent log verification PASS**
+Protocol [`COLOR_SEVEN_METHOD_CPU_TIMING_V2`](configs/COLOR_METHOD_TIMING_V2.json)
+และ [aggregate/full precision/verification](reports/COLOR_METHOD_TIMING_V2.json)
+ผลชุดนี้เป็นการวัดเวลาเพิ่มเติมภายหลัง ไม่เปลี่ยนคะแนน Accuracy/F1, thresholds,
+active roster หรือการเลือกวิจัย MLP/การเลือกเว็บ M4 เดิม
+
+ทุกวิธีใช้ CPU2threads, batch1บริเวณ, warmupครบชุด1รอบและวัดจริง3รอบ
+เริ่มจาก original RGB garment pixels ที่เตรียมแล้วพร้อม category/group
+จนคืน color ID1–12 รวมการแปลงสี/features/clustering ที่แต่ละวิธีจำเป็นต้องใช้
+ไม่รวมอ่านภาพ/GTmask, erosion, โหลดartifact, warmup, palette, YOLO/Parsing,
+IPC/API/DB/browser ไม่มีการแชร์featuresที่คำนวณไว้ให้วิธีอื่น
+
+| วิธี | CCIHP614 Mean ms/บริเวณ | P95 ms | CCTV463 Mean ms/บริเวณ | P95 ms |
+|---|---:|---:|---:|---:|
+| M1 | 0.4370 | 1.2989 | 0.4265 | 1.2577 |
+| M2 | 1.5985 | 6.0879 | 1.6707 | 6.2990 |
+| M3 | 2.3545 | 7.1086 | 2.2610 | 6.9367 |
+| M4 | 2.3419 | 7.0212 | 2.2913 | 6.9016 |
+| M5 | 150.0184 | 185.7667 | 146.3347 | 180.7437 |
+| prototype_rules_v2 | 13.0249 | 21.0130 | 13.3978 | 22.9652 |
+| T4_MLP_62_64_32_12_v1 | 13.6506 | 22.0220 | 14.0916 | 24.2160 |
+
+หนึ่งบริเวณคือ person×garment category (เช่นเสื้อหรือกางเกง) ไม่ใช่ทั้งภาพ/คน
+CCIHPใช้614regionsชุดเดิมจากselected validation100ภาพที่มีeligible97ภาพ
+CCTVใช้200ภาพแรกของmanifest CCTV600 ได้463บริเวณจากupper/lower polygons
+ไม่ใช่CCTV90 และไม่ได้ใช้ชุดนี้รายงานaccuracyสีCCTV
+
+Mean/P50/P95/P99คำนวณจากทุกmeasured call (3Nครั้งต่อวิธี) ส่วนP95หมายถึง
+95%ของcallsในรอบนี้ใช้เวลาไม่เกินค่านั้น ไม่ได้เป็นการรับประกันlatencyต่อไป
+M3/M4ใช้minimal method pathที่ตรวจparityแล้ว M5รวม96Ddescriptorและensembleจริง
+MLPใช้58Dfeatures+category4DกับfrozenFP32checkpoint เป็นเวลาทั้งวิธี ไม่ใช่network-only
+
+ตรวจจากCSVรายcallโดยอิสระ:ครบ14method-population groups,
+22,617measured calls+7,539warmup calls=30,156calls ไม่มีmissing/duplicate/invalid
+CCIHPทุกwarmup/รอบวัดตรงfrozen predictions614/614ต่อวิธี และrepeat outputsตรงกัน
+CCTVไม่มีcolorGTaccuracy check แต่ทุกวิธีมีoutputsซ้ำตรงกันทั้ง4passes
+RecomputeMean/percentilesจากnanosecond logsตรงsummaryภายใน1e-10ms
+protocol/source/artifact hashesไม่เปลี่ยนระหว่างรัน และorderedinput/pixelhashตรง
+M2supplementที่ตรวจก่อนหน้า ไม่มีการเอาIoU/ผลqualityมาช่วยปรับtiming
+
+เวลาทั้งsession793.30วินาที (~13นาที13วินาที) ไม่ใช่latencyวิธีใด
+peakRSSรวมprocess870.83MiB ไม่ใช่หน่วยความจำแยกรายวิธีหรือVRAM
+เริ่ม13:49:35และจบ14:02:48น. วันที่1ธันวาคม2026 (Asia/Bangkok)
+ใช้serverร่วม ไม่ได้จองCPUเฉพาะ ยังมีcontention/order effects และไม่มีuncertainty
+จึงรายงานความต่างเชิงพรรณนา ไม่อ้างstatistical significanceหรือรับรองเวลาเว็บ
+M1เร็วสุดตามค่าที่วัดรอบนี้ M4และM3ใกล้กัน ไม่สรุปว่าต่างอย่างมีนัยสำคัญ
+
+ใช้ตารางใหม่นี้เทียบเวลาทั้ง7วิธี แยกจากtimingเก่าที่M5มี1รอบ/M2คนละsession
+ผลaccuracyและตารางhistoricalเดิมคงไว้ ไม่แก้ค่าlatency nullในfrozen CSVเก่า
+ไฟล์ดิบเก็บที่private `outputs/color-seven-timing-v2-20261201-01/`:
+`*_CALLS.csv`, `MANIFEST.json`, `POPULATIONS.json`, `TIMING_SUMMARY.json`,
+`VERIFICATION.json`, `REPORT_TH.md` และ`STATUS.json`
+ค่าcompleted_regions=450ในSTATUSเป็นheartbeatก่อนสุดท้าย ไม่ใช่completeness
+สถานะCOMPLETEและauditCSVยืนยัน463/463ในรอบสุดท้ายครบจริง ไม่เขียนทับrecordเก่า
+JPEGextraneous-byte warningsเก็บในlog อ่านregionsครบและตรวจparityผ่าน ไม่แก้dataset
+ไม่มีtraining/download/GPU/YOLO/QANet inferenceหรือwebsite/config/DB changes
+
+---
+
 > **วิธีสีของเว็บปัจจุบัน:** Body Extraction Human ใช้ **M4 บน CPU** สำหรับงานใหม่ ดู [วิธีและ bindings](docs/WEBSITE_COLOR_METHOD_TH.md) ผลเจ็ดวิธีด้านล่างยังคงเดิม: MLP นำ Strict Accuracy และ M4 นำ Macro-F1 ไม่ใช่คะแนนความแม่นยำของเว็บบน CCTV
 
 > **Active roster update — 4 November2026:** Future work is limited to **M1/M4/T4 MLP**. M2/M3/M5/Rules v2 are excluded, not reserves. [Authoritative roster](registry/ACTIVE_CANDIDATES.json) / [Thai reasons and trade-offs](reports/SELECTED_COLOR_METHOD_TH.md#ชุด-candidate-ปัจจุบัน-เหลือ-3-วิธีสำหรับงานต่อ). The seven-method comparison below is the completed historical study; its scores, membership and selected winner are preserved.
@@ -36,7 +99,7 @@ M2–M5 fitบนTrainingเท่านั้น; thresholdเลือกบ�
 | prototype_rules_v2 — Library rules v2 | 358/614 | 58.31 | 47.47 |
 | T4_MLP_62_64_32_12_v1 — T4 MLP 62–64–32–12 | 422/614 | 68.73 | 52.55 |
 
-Canonical [METHOD_RESULTS.csv](reports/color-methods-20261101/METHOD_RESULTS.csv) เก็บfullprecision/completeness/origin; [predictions](reports/color-methods-20261101/VALIDATION_PREDICTIONS.csv) และ [confusions](reports/color-methods-20261101/CONFUSIONS.json) ตรวจเลขย้อนกลับได้. ไม่มีmissing/failed/invalid. ค่า N/Aในruntimeหมายถึงยังไม่ได้วัด ไม่ใช่0.
+Canonical [METHOD_RESULTS.csv](reports/color-methods-20261101/METHOD_RESULTS.csv) เก็บfullprecision/completeness/origin; [predictions](reports/color-methods-20261101/VALIDATION_PREDICTIONS.csv) และ [confusions](reports/color-methods-20261101/CONFUSIONS.json) ตรวจเลขย้อนกลับได้. ไม่มีmissing/failed/invalid. ค่า N/Aในruntimeของตารางaccuracyรอบ1พฤศจิกายนหมายถึงไม่ได้วัดในรอบนั้น ไม่ใช่0; ผลจับเวลารอบ1ธันวาคมอยู่ในตารางแยกด้านบน.
 
 ![Method comparison](reports/color-methods-20261101/METHOD_COMPARISON.svg)
 
@@ -105,7 +168,7 @@ M5ไม่ได้ชนะโดยรวม แม้มีความซ�
 
 ผลยังพึ่งoraclemaskและknownnativecategory ซึ่งใช้งานจริงอาจผิดจากparser. ความต่างอาจมาจากfeatures/categoryconditioning/calibration/prior/algorithmร่วมกัน ไม่พิสูจน์เหตุเชิงarchitecture. ชุดValidationนี้เคยเปิดดูผลrules/MLPแล้ว จึงไม่ใช่ independentfinalconfirmation; ไม่มีuncertaintytest และหลายregionจากภาพเดียวกันมีความสัมพันธ์. ไม่อ้างว่าโมเดลชนะบนCCTV/nightIR หรือคืนสีวัสดุที่แท้จริงจากแสงได้.
 
-ไม่ได้จัดอันดับlatency/FPS/VRAM เพราะไม่มีcleanmeasurementเดียวกันทุกวิธี. ไม่เอาเวลาทั้งสคริปต์หรือT4trainingpeakไปเป็นinferencecost. CCTVgallery12ภาพจากpilotเดิมเป็นqualitative-only ไม่มีindependentcolorGTaccuracy และไม่ขยายประเมินใหม่ในรอบนี้. ภาพ/ชื่อไฟล์/labelsCCTVไม่ขึ้นpublicGit.
+รอบaccuracyเดิมวันที่1พฤศจิกายนไม่ได้จัดอันดับlatency/FPS/VRAM เพราะยังไม่มีcleanmeasurementในรอบนั้น ผลCPUcolor-method timingที่เก็บเพิ่ม1ธันวาคมอยู่ด้านบน ไม่ใช่end-to-end/FPS/VRAM measurement. ไม่เอาเวลาทั้งสคริปต์หรือT4trainingpeakไปเป็นinferencecost. CCTVgallery12ภาพจากpilotเดิมเป็นqualitative-only ไม่มีindependentcolorGTaccuracy และไม่ขยายประเมินใหม่ในรอบนี้. ภาพ/ชื่อไฟล์/labelsCCTVไม่ขึ้นpublicGit.
 
 ## โครงรายงานแบบ YOLO และการทำต่อ
 

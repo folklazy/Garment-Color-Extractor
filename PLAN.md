@@ -1,3 +1,7 @@
+Timing supplement closure: **COMPLETE_VERIFIED 1 December2026**. All7methods×2populations,
+22,617measured+7,539warmup calls verified; see [results](REPORT.md#color-timing-v2).
+No inference/training or website changes. Earlier timing-launch scope below is historical.
+
 ## Timing supplement authorized 1 December 2026
 
 User authorizes harmonizing timing of all original seven methods. This is a

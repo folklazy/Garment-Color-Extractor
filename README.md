@@ -1,9 +1,6 @@
-> **รอบวัดเวลาเดียวกันทั้ง 7 วิธี — กำลังดำเนินการ 1 ธันวาคม 2026:**
-> [Protocol](configs/COLOR_METHOD_TIMING_V2.json) กำหนด CPU2threads, warmupครบชุด1รอบ,
-> วัด3รอบต่อวิธี บนCCIHP614/CCTV463บริเวณ โดยไม่รวมpalette/YOLO/Parsing/API
-> เก็บผลใหม่แยกใน `outputs/color-seven-timing-v2-20261201-01/`; `STATUS.json`
-> เป็นสถานะจริง เมื่อครบจะสร้าง `REPORT_TH.md`/`TIMING_SUMMARY.json` อัตโนมัติ
-> ยังไม่ใช้ค่าบางส่วนจัดอันดับ ผลaccuracy/active roster/วิธีสีของเว็บคงเดิม
+> **เวลาครบทั้ง 7 วิธีแล้ว — 1 ธันวาคม 2026:** [ตารางและขอบเขตการวัด](REPORT.md#color-timing-v2)
+> CPU2threads, warmup1pass+วัด3passesทุกวิธี รวมM5; CCIHP614/CCTV463บริเวณ
+> ตรวจครบ30,156calls ไม่มีmissing/duplicate/invalid เป็นcolor-method timing ไม่ใช่website latency
 
 # Garment Color Extractor
 
@@ -162,7 +159,7 @@ MLP leads the declared-primary strict accuracy at **68.73%**. **M4 leads fixed-1
 - [Run provenance](reports/color-methods-20261101/MANIFEST.json) · [Selection evidence](reports/selected-color-method/SELECTION_EVIDENCE.json)
 - [Original T4 pilot report](reports/T4_COLOR_PILOT_TH.md) · [Research plan](PLAN.md) · [Work log](WORK_LOG.md)
 
-The same 300 Training images and 50 separate calibration images were used. Validation comprises 100 selected images, 97 with eligible garments, yielding 614 regions. These are exploratory oracle-mask selection results, with no independent CCTV accuracy, statistical-significance claim or clean latency/FPS/VRAM ranking. Frozen native parsing results and historical failures remain separate.
+The same 300 Training images and 50 separate calibration images were used. Validation comprises 100 selected images, 97 with eligible garments, yielding 614 regions. These are exploratory oracle-mask selection results, with no independent CCTV accuracy, statistical-significance claim or end-to-end latency/FPS/VRAM ranking. A separate [CPU color-method timing study](REPORT.md#color-timing-v2) now covers all seven methods under equal warmup/repetitions, without changing the original accuracy selection. Frozen native parsing results and historical failures remain separate.
 
 </details>
 

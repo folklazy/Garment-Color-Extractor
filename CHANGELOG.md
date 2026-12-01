@@ -1,3 +1,14 @@
+## 2026-12-01 — Harmonized seven-method CPU timing
+
+Completed COLOR_SEVEN_METHOD_CPU_TIMING_V2: all seven original methods use the
+same prepared RGB populations (CCIHP614 and CCTV463), CPU2threads, full warmup1pass
+and measured3passes. Verified 30,156raw calls, exact frozen CCIHP predictions in
+every pass, repeat outputs, arithmetic and source/artifact/input hashes. Updated
+REPORT/README/selected-method profile/state; compact evidence in reports. Raw
+per-region timing and inputs remain private. Preserved previous timing/accuracy,
+active roster and website M4 selection; no fitting, GPU or parser work. Shared
+server contention/order effects and exclusions are documented.
+
 # Changes
 
 ## 2026-12-01 — Prepare reviewed publication on main
