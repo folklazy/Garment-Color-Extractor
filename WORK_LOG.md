@@ -1,5 +1,19 @@
 # Work log
 
+## 2026-12-01 — Publish accepted branch on main via PR 3
+
+Corrected CI passes on the two jobs for head849bd2b. The fresh runner executes
+30 tests: 29 passed and one optional PyTorch artifact test skipped; the same case
+passes in the existing local environment (30/30 CPU tests passed, no skips).
+Retargeted the existing comparison PR to main, marked it ready and merged normally
+atb64bef6590038557bed9979b47dddcc3e3004911. No force-push, squash or history rewrite.
+Original branches, failed CI runs and frozen evidence remain available.
+
+Aligned the local main ref only after proving its tree equals the current accepted
+worktree, then switched branches without replacing live color source. Updated the
+publication index and current links. No shared-environment installation, application
+restart, new dataset inference, training or internship report changes.
+
 ## 2026-12-01 — Finish non-report publication and repair CI dependencies
 
 The user requested the remaining non-report work, including publication on main.

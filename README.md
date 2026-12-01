@@ -10,10 +10,9 @@ Classify the **observed color of a garment region**. This repository contains th
 
 These are separate choices. The website switch does not replace the study winner, change the library default or rewrite old predictions. M4 leads macro-F1 at **58.075%**, with **67.590% strict accuracy (415/614)** on the existing oracle-mask subset; these are not measured website/CCTV accuracy or speed results.
 
-The publication branch is **`main`**. The accepted study and M4 integration are
-reviewed in [pull request #3](https://github.com/folklazy/Garment-Color-Extractor/pull/3);
-the original comparison branch is retained for provenance. Follow the PR's merge
-status when inspecting a pre-merge checkout.
+The accepted study and M4 integration are published on **`main`** through
+[merged pull request #3](https://github.com/folklazy/Garment-Color-Extractor/pull/3).
+The original comparison branches and failed CI runs remain available as history.
 
 **Selected research method: T4 MLP · 62→64→32→12 · 6,508 parameters.** It achieved the highest primary strict accuracy in the completed seven-method comparison: **68.73% (422/614 garment regions)**. This result uses an oracle-mask CCIHP subset: 100 selected validation images, with 97 contributing images. CCTV deployment accuracy has not been established.
 
@@ -166,6 +165,12 @@ The same 300 Training images and 50 separate calibration images were used. Valid
 <summary><strong>Open CPU checks and verification evidence</strong></summary>
 
 Software contract tests live in [`tests/`](tests/). They cover input geometry, RGB/BGR handling, empty regions, palette mass, API serialization, explicit model artifacts, class-column alignment and independent metric examples. They do not replace dataset accuracy measurements.
+
+Publication acceptance: the existing server environment passed all **30 CPU tests**.
+Fresh [GitHub CI](https://github.com/folklazy/Garment-Color-Extractor/actions/runs/46486592457)
+ran 30 tests: **29 passed, 1 skipped** because optional PyTorch was not installed.
+That skipped synthetic artifact test passed in the local environment with PyTorch;
+the CI result alone does not cover it. These are software checks, not new model scores.
 
 In a compatible environment with the optional API/test tooling installed:
 

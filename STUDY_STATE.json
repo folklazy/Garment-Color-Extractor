@@ -1,5 +1,5 @@
 {
-  "updated_Bangkok": "2026-12-01T01:19:06+07:00",
+  "updated_Bangkok": "2026-12-01T13:08:33.641713+07:00",
   "status": "METHOD_SELECTED_FOR_NEXT_PHASE",
   "algorithm_id": "prototype_rules_v2",
   "package_version": "1.1.0",
@@ -19,7 +19,7 @@
   "default_API_engine": "prototype_rules_v2",
   "pilot_validation_accuracy": 0.6872964169381107,
   "CCTV_accuracy": null,
-  "updated_utc": "2026-11-30T18:19:06+00:00",
+  "updated_utc": "2026-12-01T06:08:33.641713+00:00",
   "method_comparison": {
     "run_id": "color-methods-20261101",
     "protocol_id": "OBSERVED_GARMENT_COLOR_SEVEN_METHODS_V1",
@@ -39,9 +39,9 @@
     "new_GPU_calls": 0
   },
   "trained_M5_artifact_distributed": false,
-  "Git_branch": "feat/color-method-comparison",
+  "Git_branch": "main",
   "repository": "https://github.com/folklazy/Garment-Color-Extractor",
-  "publication_workflow": "Working branch + draft PR; no main merge. Commit and sync identity are recorded by Git, not embedded self-references.",
+  "publication_workflow": "Reviewed PR merged into main; original branches and benchmark history retained. Ordinary follow-up commits only; no force-push or frozen-evidence rewrite.",
   "selected_method": "T4_MLP_62_64_32_12_v1",
   "selection_decision": "registry/SELECTED_METHOD.json",
   "selected_method_report": "reports/SELECTED_COLOR_METHOD_TH.md",
@@ -78,5 +78,28 @@
     "historical_study_selection_unchanged": true,
     "standalone_library_default_unchanged": true,
     "new_accuracy_or_speed_evaluation": false
+  },
+  "publication": {
+    "status": "PUBLISHED_ON_MAIN",
+    "pull_request_url": "https://github.com/folklazy/Garment-Color-Extractor/pull/3",
+    "merge_commit": "b64bef6590038557bed9979b47dddcc3e3004911",
+    "reviewed_branch_head": "849bd2b7dfb6ae315e8364d3102aa4dbff9dfc6f",
+    "local_cpu_acceptance": {
+      "tests_run": 30,
+      "passed": 30,
+      "skipped": 0
+    },
+    "github_ci_acceptance": {
+      "tests_run": 30,
+      "passed": 29,
+      "skipped": 1,
+      "skip_reason": "Optional PyTorch is absent on the fresh CI runner; synthetic artifact case passed locally with PyTorch",
+      "url": "https://github.com/folklazy/Garment-Color-Extractor/actions/runs/46486592457"
+    },
+    "scientific_source_and_results_unchanged": true,
+    "new_dataset_inference": false,
+    "new_training": false,
+    "application_restarted": false,
+    "internship_report_changed": false
   }
 }
