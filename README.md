@@ -1,3 +1,10 @@
+> **รอบวัดเวลาเดียวกันทั้ง 7 วิธี — กำลังดำเนินการ 1 ธันวาคม 2026:**
+> [Protocol](configs/COLOR_METHOD_TIMING_V2.json) กำหนด CPU2threads, warmupครบชุด1รอบ,
+> วัด3รอบต่อวิธี บนCCIHP614/CCTV463บริเวณ โดยไม่รวมpalette/YOLO/Parsing/API
+> เก็บผลใหม่แยกใน `outputs/color-seven-timing-v2-20261201-01/`; `STATUS.json`
+> เป็นสถานะจริง เมื่อครบจะสร้าง `REPORT_TH.md`/`TIMING_SUMMARY.json` อัตโนมัติ
+> ยังไม่ใช้ค่าบางส่วนจัดอันดับ ผลaccuracy/active roster/วิธีสีของเว็บคงเดิม
+
 # Garment Color Extractor
 
 Classify the **observed color of a garment region**. This repository contains the completed seven-method study, the selected research MLP and the standalone color library. The downstream Body Extraction Human website uses **M4 Category LAB Prototypes on CPU** for new clothing jobs.

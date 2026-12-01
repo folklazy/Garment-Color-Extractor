@@ -1,3 +1,20 @@
+## Timing supplement authorized 1 December 2026
+
+User authorizes harmonizing timing of all original seven methods. This is a
+bounded CPU-only timing session, not renewed accuracy selection or training;
+active candidates remain M1/M4/MLP and the website remains M4. Frozen before
+measurement: [COLOR_METHOD_TIMING_V2](configs/COLOR_METHOD_TIMING_V2.json),
+same prepared-pixel population/order for every method, CPU2threads, batch1,
+full warmup1pass and full measured3passes including M5; RGB→method-required
+features→classID, no palette/YOLO/parsing/I/O/API/DB in timed intervals.
+Keep per-call warmup/measured logs and verify exact frozen CCIHP predictions
+in every pass. Guard30min/RSS4GiB/disk50GiB, no retry/fallback. Detached PID and
+source/environment manifests reside in private outputs; automatic result report
+is published there only after exact membership and all7×2 populations pass.
+Shared-server contention/order effects remain explicit. Historical timings and
+research selection are preserved; do not substitute partial timings into the
+final comparison. No GPU diagnostics, downloads, parsing or website restarts.
+
 > **สถานะการนำไปใช้ — 1 ธันวาคม 2569:** เว็บใช้งาน M4 บน CPU แล้วตาม [integration guide](docs/WEBSITE_COLOR_METHOD_TH.md) รายชื่อ M1/M4/MLP ด้านล่างเป็นขอบเขตงานเปรียบเทียบในอนาคต ไม่ใช่คิวงานที่กำลังรัน และไม่อนุญาตให้เริ่ม training/inference ใหม่จากการแก้เอกสารนี้
 
 # Current future scope — three active color candidates

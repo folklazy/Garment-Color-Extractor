@@ -101,5 +101,13 @@
     "new_training": false,
     "application_restarted": false,
     "internship_report_changed": false
+  },
+  "timing_v2": {
+    "protocol": "configs/COLOR_METHOD_TIMING_V2.json",
+    "launch_status": "RUNNING",
+    "status_source": "outputs/color-seven-timing-v2-20261201-01/STATUS.json",
+    "scope": "7 original methods, same CPU2threads/warmup1pass/measured3passes; no new accuracy selection or website change",
+    "result_when_complete": "outputs/color-seven-timing-v2-20261201-01/REPORT_TH.md",
+    "failure_policy": "Stop, preserve evidence, no automatic retry"
   }
 }

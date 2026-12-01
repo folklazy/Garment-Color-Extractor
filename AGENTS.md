@@ -26,3 +26,13 @@ User explicitly authorizes designing and running a bounded new color pilot, incl
 ## Current explicit user scope — method comparison
 
 User authorizes testing selected techniques and publishing a YOLO-style comparison. Current contract: configs/COLOR_METHOD_COMPARISON.json. Reuse the accepted 300/50/100-image pilot membership, rules predictions and T4 MLP artifact. Fit/evaluate real M1–M5 once with train/calibration separation; no new parsing inference, downloads, CCTV accuracy benchmark or full5000 expansion. New ensemble weights remain external to Git. Historical evidence is preserved.
+
+## Explicit timing scope — 1 December 2026
+
+The user authorizes a new harmonized CPU timing session of all seven original
+methods under configs/COLOR_METHOD_TIMING_V2.json. Full warmup1pass and timed3passes
+for every method, including M5. This does not reinstate excluded methods for future
+accuracy selection. No fitting, new parsing, GPU models or website changes. Preserve
+old timing files; outputs/color-seven-timing-v2-20261201-01 owns this session's
+manifest, per-call logs, progress and automatic final report. Never launch a duplicate
+while its recorded process is alive; read STATUS.json before continuation.
